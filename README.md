@@ -13,6 +13,19 @@ photocraft          # desktop app
 photocraft.cli      # headless CLI / MCP server
 ```
 
+### Memory detection for large files
+
+PhotoCraft checks the memory limits of its cgroup and its ancestors before
+opening large files. Both the desktop app and CLI use the read-only
+`cgroup-memory` plug to read those limits without bypassing them. If the plug is
+disconnected on a revision that provides it, connect it and verify access on a
+cgroup v2 system:
+
+```sh
+sudo snap connect photocraft:cgroup-memory
+snap run --shell photocraft -c 'cat /sys/fs/cgroup/cgroup.controllers /sys/fs/cgroup/cgroup.subtree_control'
+```
+
 ## Workflows
 
 - **Build and publish** (`build.yml`): builds the snap on amd64 and arm64 for
@@ -28,3 +41,6 @@ photocraft.cli      # headless CLI / MCP server
 2. Export store credentials and save them as the `STORE_LOGIN`
    repository secret:
    `snapcraft export-login --snaps photocraft --channels edge,candidate,beta,stable --acls package_access,package_push,package_release -`
+3. Before publishing a revision with `cgroup-memory`, request Snap Store
+   approval for the `system-files` plug (read-only `/sys/fs/cgroup`) and
+   auto-connection so memory detection works without manual setup.

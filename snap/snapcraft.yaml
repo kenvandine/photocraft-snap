@@ -25,6 +25,12 @@ platforms:
   amd64:
   arm64:
 
+plugs:
+  cgroup-memory:
+    interface: system-files
+    read:
+      - /sys/fs/cgroup
+
 apps:
   photocraft:
     command: bin/photocraft
@@ -32,6 +38,7 @@ apps:
     common-id: ai.storyteller.photocraft
     plugs:
       - audio-playback
+      - cgroup-memory
       - cups-control
       - home
       - network
@@ -42,6 +49,7 @@ apps:
     command: bin/photocraft-cli
     extensions: [gnome]
     plugs:
+      - cgroup-memory
       - home
       - network
       - network-bind
