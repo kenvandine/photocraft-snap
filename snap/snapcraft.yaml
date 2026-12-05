@@ -26,7 +26,7 @@ platforms:
   arm64:
 
 plugs:
-  cgroup-memory:
+  sys-fs-cgroup:
     interface: system-files
     read:
       - /sys/fs/cgroup
@@ -38,22 +38,22 @@ apps:
     common-id: ai.storyteller.photocraft
     plugs:
       - audio-playback
-      - cgroup-memory
       - cups-control
       - home
       - network
       - network-bind
       - opengl
       - removable-media
+      - sys-fs-cgroup
   cli:
     command: bin/photocraft-cli
     extensions: [gnome]
     plugs:
-      - cgroup-memory
       - home
       - network
       - network-bind
       - removable-media
+      - sys-fs-cgroup
 
 parts:
   photocraft:

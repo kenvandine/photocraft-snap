@@ -17,12 +17,12 @@ photocraft.cli      # headless CLI / MCP server
 
 PhotoCraft checks the memory limits of its cgroup and its ancestors before
 opening large files. Both the desktop app and CLI use the read-only
-`cgroup-memory` plug to read those limits without bypassing them. If the plug is
+`sys-fs-cgroup` plug to read those limits without bypassing them. If the plug is
 disconnected on a revision that provides it, connect it and verify access on a
 cgroup v2 system:
 
 ```sh
-sudo snap connect photocraft:cgroup-memory
+sudo snap connect photocraft:sys-fs-cgroup
 snap run --shell photocraft -c 'cat /sys/fs/cgroup/cgroup.controllers /sys/fs/cgroup/cgroup.subtree_control'
 ```
 
@@ -41,6 +41,6 @@ snap run --shell photocraft -c 'cat /sys/fs/cgroup/cgroup.controllers /sys/fs/cg
 2. Export store credentials and save them as the `STORE_LOGIN`
    repository secret:
    `snapcraft export-login --snaps photocraft --channels edge,candidate,beta,stable --acls package_access,package_push,package_release -`
-3. Before publishing a revision with `cgroup-memory`, request Snap Store
+3. Before publishing a revision with `sys-fs-cgroup`, request Snap Store
    approval for the `system-files` plug (read-only `/sys/fs/cgroup`) and
    auto-connection so memory detection works without manual setup.
