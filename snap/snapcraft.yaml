@@ -25,6 +25,12 @@ platforms:
   amd64:
   arm64:
 
+plugs:
+  sys-fs-cgroup:
+    interface: system-files
+    read:
+      - /sys/fs/cgroup
+
 apps:
   photocraft:
     command: bin/photocraft
@@ -38,6 +44,7 @@ apps:
       - network-bind
       - opengl
       - removable-media
+      - sys-fs-cgroup
   cli:
     command: bin/photocraft-cli
     extensions: [gnome]
@@ -46,6 +53,7 @@ apps:
       - network
       - network-bind
       - removable-media
+      - sys-fs-cgroup
 
 parts:
   photocraft:
